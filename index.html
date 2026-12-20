@@ -141,14 +141,16 @@ document.getElementById('fs').onclick=()=>{const w=document.getElementById('wrap
  document.fullscreenElement?document.exitFullscreen():(w.requestFullscreen?w.requestFullscreen():w.scrollIntoView());};
 let drag=null,pinch=null;
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87,e.offsetX/cv.clientWidth);},{passive:false});
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,v:[...view]};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();hoverX=e.clientX-r.left;
+ drag={x:e.clientX,v:[...view],pan:e.shiftKey||e.button===1};cv.setPointerCapture(e.pointerId);draw();});
 cv.addEventListener('pointermove',e=>{
  const r=cv.getBoundingClientRect();hoverX=e.clientX-r.left;
- if(drag&&Math.abs(e.clientX-drag.x)>3){const dt=(drag.x-e.clientX)/r.width*(drag.v[1]-drag.v[0]);
+ if(drag&&drag.pan&&Math.abs(e.clientX-drag.x)>3){const dt=(drag.x-e.clientX)/r.width*(drag.v[1]-drag.v[0]);
    view=[drag.v[0]+dt,drag.v[1]+dt];}
  draw();});
 cv.addEventListener('pointerup',()=>drag=null);
-cv.addEventListener('pointerleave',()=>{hoverX=null;draw();});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('pointerleave',()=>{if(!drag){hoverX=null;draw();}});
 cv.addEventListener('dblclick',()=>setPeriod(periodYears));
 cv.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();
  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
