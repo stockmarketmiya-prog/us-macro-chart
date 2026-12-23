@@ -166,7 +166,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
  document.getElementById('foot').innerHTML=
  `出典: Yahoo Finance（S&P 500・米国10年債金利・原油WTI先物）、BLS（CPI・失業率）、NY連銀（政策金利）。最終更新: ${new Date(d.updated).toLocaleString('ja-JP')}。GitHub Actionsで毎日自動更新。<br>`+
  `CPI（前年同月比）は季節調整済みCPI-U指数から計算した値で、指数そのものではありません。原油（WTI先物）は限月ロールにより価格に段差が生じる場合があります。政策金利は誘導目標上限です。連動表示では系列ごとに表示範囲へ自動スケールするため、実数値は上部バーとカードで確認してください。`;
- setPeriod(5);setMode('linked');
+ setPeriod(10);setMode('linked');
 });
 function points0(key){const s=DATA.series[key];
  const src=s.daily||s.monthly;
