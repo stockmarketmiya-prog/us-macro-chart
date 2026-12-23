@@ -21,6 +21,12 @@ footer{padding:0 16px 20px;font-size:12px;color:#8b98ad;line-height:1.7}
 <div class="bar"><span id="modes"></span><span style="flex:1"></span>
 <button id="zin">＋</button><button id="zout">－</button><button id="reset">リセット</button><button id="fs">⛶ 全画面</button></div>
 <div class="bar" id="toggles"></div>
+<details style="margin:0 16px;font-size:13px;color:#8b98ad"><summary style="cursor:pointer">表示モードの説明</summary>
+<div style="padding:8px 4px;line-height:1.8">
+<b>連動表示</b>：各系列を期間内の高値〜安値に合わせて自動で伸縮し、動きの方向や転換のタイミングを比べる表示です。水準ではなく「動きの連動」を見るためのもので、実数値は上部バーとカードで確認してください。<br>
+<b>指数化</b>：期間の開始時点を0%として、そこからの変化率で比べます。<br>
+<b>実数値</b>：金利・CPI・失業率は共通の%軸で実際の水準どおりに表示します。
+</div></details>
 <div id="info"></div>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="cards"></div>
